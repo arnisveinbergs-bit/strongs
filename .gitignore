@@ -1,0 +1,4 @@
+.DS_Store
+index.html.bak_*
+build_index.py
+index_data.tsv

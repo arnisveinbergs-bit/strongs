@@ -1,0 +1,149 @@
+/* ============================================================
+   LBS DESIGN SYSTEM  —  Latvijas Bībeles Savienība
+   Kopīgs pamats: dizaina marķieri, fonti, galvene, kājene.
+   Lieto gan index.html, gan šķiru lapas (caur style.css @import).
+   ============================================================ */
+
+/* --- Fonti (mantojas arī šķiru lapās, kur HTML nevar rediģēt) --- */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500&family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400;1,700&family=Noto+Serif+Hebrew:wght@400;600;700&display=swap');
+
+:root{
+  /* Zīmola krāsas (no LBS logo) */
+  --gold:#C9A227;        /* primārā — logo zelts */
+  --gold-dk:#A8841E;     /* tumšāks (hover, robežas) */
+  --gold-deep:#856813;   /* teksts uz gaiša (WCAG AA lieliem/treknrakstā) */
+  --gold-lt:#E3C561;     /* gaišāks akcents */
+  --gold-wash:#FBF4DD;   /* ļoti gaišs zelta fons */
+
+  /* Tinte / neitrāli (silti, nevis auksti pelēki) */
+  --ink:#1E1A12;         /* pamatteksts */
+  --ink-soft:#4A4234;    /* sekundārs teksts */
+  --ink-mute:#877A63;    /* klusināts / paraksti */
+
+  /* Silti fona toņi */
+  --paper:#FAF6EC;       /* lapas fons — silts krēms */
+  --panel:#FFFDF7;       /* kartītes / paneļi */
+  --panel-2:#F3ECDA;     /* sekundārs panelis */
+  --line:#E5DBC2;        /* smalkas robežas */
+  --line-dk:#D3C39C;     /* izteiktākas robežas */
+
+  /* Sekciju akcenti (sasildīti, saskaņoti ar zeltu) */
+  --heb:#8B2A10;         /* ebreju — rūsgans */
+  --heb-bg:#FBF0EA;
+  --heb-line:#E6C7B8;
+  --grk:#2A3B5C;         /* grieķu — klasisks navy */
+  --grk-bg:#EDF1F8;
+  --grk-line:#C2CDE3;
+
+  /* Forma */
+  --r:9px;
+  --r-sm:6px;
+  --r-pill:999px;
+  --sh-sm:0 1px 3px rgba(45,33,10,.07);
+  --sh:0 4px 18px rgba(45,33,10,.10);
+  --sh-lg:0 12px 40px rgba(45,33,10,.16);
+
+  /* Tipogrāfija */
+  --font-display:'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-body:'Gentium Book Plus','Gentium Plus', Georgia, serif;
+  --font-heb:'Noto Serif Hebrew','Frank Ruhl Libre', serif;
+  --font-grk:'Gentium Book Plus','Noto Serif', serif;
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--font-body);
+  font-size:16px;
+  line-height:1.6;
+  min-height:100vh;
+  text-rendering:optimizeLegibility;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ---------------- GALVENE ---------------- */
+.site-hdr{
+  background:linear-gradient(180deg,#FFFDF7 0%,#F7F0E1 100%);
+  border-bottom:1px solid var(--line-dk);
+  box-shadow:0 2px 0 0 var(--gold), var(--sh-sm);
+  position:sticky;top:0;z-index:300;
+}
+.hdr-inner{
+  max-width:1400px;margin:0 auto;padding:12px 24px;
+  display:flex;align-items:center;gap:18px;flex-wrap:wrap;
+}
+.hdr-brand{
+  display:flex;align-items:center;gap:13px;
+  flex:1;min-width:210px;text-decoration:none;color:inherit;
+}
+.hdr-logo{height:46px;width:auto;display:block;flex-shrink:0}
+.hdr-titles{display:flex;flex-direction:column;line-height:1.1}
+.hdr-title{
+  font-family:var(--font-display);font-weight:700;
+  font-size:1.4rem;color:var(--ink);letter-spacing:.01em;
+}
+.hdr-sub{
+  font-size:.68rem;color:var(--gold-deep);
+  letter-spacing:.11em;text-transform:uppercase;margin-top:3px;font-weight:600;
+}
+.hdr-nav{display:flex;align-items:center;gap:4px}
+.hdr-link{
+  color:var(--ink-soft);font-size:.9rem;text-decoration:none;
+  padding:5px 11px;border-radius:var(--r-sm);
+  border:1px solid transparent;transition:all .15s;font-weight:600;
+}
+.hdr-link:hover{background:var(--gold-wash);color:var(--gold-deep);border-color:var(--gold-lt)}
+.hdr-sep{color:var(--line-dk);font-size:.8rem}
+
+.lang-sw{display:flex;gap:5px;align-items:center}
+.lang-sw label{
+  font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--ink-mute);margin-right:2px;font-weight:600;
+}
+.lbtn{
+  background:var(--panel);border:1.5px solid var(--line-dk);color:var(--ink-soft);
+  padding:5px 13px;border-radius:var(--r-sm);cursor:pointer;
+  font-family:var(--font-body);font-size:.86rem;font-weight:600;transition:all .15s;
+}
+.lbtn:hover{border-color:var(--gold);color:var(--gold-deep)}
+.lbtn.on{background:var(--gold);border-color:var(--gold-dk);color:#241c00;font-weight:700}
+
+/* ---------------- POGAS ---------------- */
+.btn{
+  display:inline-flex;align-items:center;gap:7px;
+  font-family:var(--font-body);font-weight:600;font-size:.92rem;
+  padding:9px 18px;border-radius:var(--r-sm);cursor:pointer;
+  border:1.5px solid var(--gold-dk);background:var(--gold);color:#241c00;
+  transition:all .15s;text-decoration:none;
+}
+.btn:hover{background:var(--gold-dk);border-color:var(--gold-deep)}
+.btn.ghost{background:transparent;color:var(--gold-deep);border-color:var(--line-dk)}
+.btn.ghost:hover{background:var(--gold-wash);border-color:var(--gold)}
+
+/* ---------------- KĀJENE ---------------- */
+.site-footer{
+  text-align:center;padding:26px 20px;background:var(--panel-2);
+  border-top:1px solid var(--line);color:var(--ink-mute);font-size:.82rem;
+}
+.site-footer .ftr-mark{
+  font-family:var(--font-display);color:var(--gold-deep);
+  font-weight:700;font-size:.95rem;display:block;margin-bottom:4px;letter-spacing:.02em;
+}
+
+/* ---------------- RITINĀTĀJS ---------------- */
+::-webkit-scrollbar{width:11px;height:11px}
+::-webkit-scrollbar-track{background:var(--panel-2)}
+::-webkit-scrollbar-thumb{background:var(--line-dk);border-radius:var(--r-pill);border:3px solid var(--panel-2)}
+::-webkit-scrollbar-thumb:hover{background:var(--gold-dk)}
+
+/* ---------------- MOBILAIS ---------------- */
+@media(max-width:640px){
+  body{font-size:15px}
+  .hdr-inner{padding:10px 15px;gap:10px}
+  .hdr-logo{height:38px}
+  .hdr-title{font-size:1.12rem}
+  .hdr-sub{font-size:.6rem;letter-spacing:.08em}
+  .hdr-brand{min-width:0;flex-basis:100%}
+}

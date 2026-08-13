@@ -1,0 +1,32 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//Users/arnisveinbergs/Library/CloudStorage/OneDrive-Personal/OneDrivePrivat/LBS/**)",
+      "Bash(python3)",
+      "Bash(python3 -c \"import os; s=os.stat\\('greek/G3000.html'\\); print\\('size', s.st_size, 'blocks', s.st_blocks, '-> local' if s.st_blocks>0 else '-> placeholder\\(online-only\\)'\\)\")",
+      "Bash(echo \"exit: $?\")",
+      "Bash(pkill -9 -f \"glob|ThreadPoolExecutor|G7|G4|greek/G\")",
+      "Bash(pkill -9 -f \"python3\")",
+      "Bash(python3 -c ' *)",
+      "Bash(cd \"/Users/arnisveinbergs/Library/CloudStorage/OneDrive-Personal/Strongs/Strongs_ENG_LV_RU\" *)",
+      "Bash(rm -f build_index.log)",
+      "Bash(nohup python3 build_index.py)",
+      "Bash(echo \"started PID $!\")",
+      "Bash(kill 65791)",
+      "Bash(pkill -9 -f build_index.py)",
+      "Bash(rm -f build_index.log build_index.stdout index_data.tsv)",
+      "Bash(nohup bash -c 'while ps -p 2834 >/dev/null 2>&1; do sleep 120; done; echo \"JOB FINISHED\"; tail -8 build_index.log')",
+      "Bash(echo \"monitor started PID $!\")",
+      "Bash(kill 2893)",
+      "Bash(python3 -c 'import base64,sys; print\\(base64.urlsafe_b64encode\\(sys.argv[1].encode\\(\\)\\).decode\\(\\).rstrip\\('\\\\''='\\\\''\\)\\)' https://1drv.ms/f/c/bc998b62015235ca/IgB1joOU2mmHRIlfLuSrf_RHAdpj3hBLuF0-XHzZoQ4Jygg?e=pOWac3)",
+      "Bash(curl -sL --max-time 40 https://api.onedrive.com/v1.0/shares/u!__CMDSUB_OUTPUT__/driveItem)",
+      "mcp__claude-in-chrome__list_connected_browsers",
+      "mcp__claude-in-chrome__navigate",
+      "mcp__claude-in-chrome__computer",
+      "Bash(python3 build_index.py --ingest \"/Users/arnisveinbergs/Downloads/Strongs \\(3\\)\")",
+      "Bash(python3 build_index.py --status)",
+      "Bash(cd ~/Downloads *)",
+      "Bash(time python3 -c ' *)"
+    ]
+  }
+}
