@@ -26,7 +26,11 @@
       "Bash(python3 build_index.py --ingest \"/Users/arnisveinbergs/Downloads/Strongs \\(3\\)\")",
       "Bash(python3 build_index.py --status)",
       "Bash(cd ~/Downloads *)",
-      "Bash(time python3 -c ' *)"
+      "Bash(time python3 -c ' *)",
+      "Bash(python3 -c \"import json,sys;d=json.load\\(sys.stdin\\);print\\('html_url:',d.get\\('html_url'\\)\\);print\\('status:',d.get\\('status'\\)\\);print\\('source:',d.get\\('source'\\)\\)\")",
+      "Bash(awk '/function onLangChange/,/^}/' index.html)",
+      "Bash(awk '/IDXUI *=/{f=1} f{print} /};/{if\\(f\\)exit}' index.html)",
+      "Bash(awk '/function updateCount/,/^}/' index.html)"
     ]
   }
 }

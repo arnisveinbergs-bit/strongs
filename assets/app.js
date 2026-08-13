@@ -81,7 +81,7 @@ const UI = {
   }
 };
 
-function getLang(){ return localStorage.getItem('sl') || 'en'; }
+function getLang(){ return localStorage.getItem('sl') || 'lv'; }
 function setLang(l){
   localStorage.setItem('sl', l);
   document.querySelectorAll('.lbtn').forEach(b => b.classList.toggle('on', b.dataset.lang === l));

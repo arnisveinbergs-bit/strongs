@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="lv">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -132,8 +132,8 @@ html{scroll-behavior:smooth}
     </nav>
     <div class="lang-sw">
       <label id="h-lbl">Language:</label>
-      <button class="lbtn on" data-lang="en" onclick="setLang('en')">English</button>
-      <button class="lbtn"    data-lang="lv" onclick="setLang('lv')">Latviešu</button>
+      <button class="lbtn"    data-lang="en" onclick="setLang('en')">English</button>
+      <button class="lbtn on" data-lang="lv" onclick="setLang('lv')">Latviešu</button>
       <button class="lbtn"    data-lang="ru" onclick="setLang('ru')">Русский</button>
     </div>
   </div>
@@ -180,7 +180,7 @@ html{scroll-behavior:smooth}
     <h2 class="h" id="sh-title">Hebrew Lexicon</h2>
     <span class="sec-badge sbh">H1 – H8,674</span>
     <div class="sec-line"></div>
-    <span style="font-size:.72rem;color:var(--muted)">8,674 words</span>
+    <span style="font-size:.72rem;color:var(--muted)" id="sh-words">8,674 words</span>
   </div>
   <div class="rpills"><button class="rpill hpill" onclick="jumpTo('H1')">H1–H1000</button>
 <button class="rpill hpill" onclick="jumpTo('H1001')">H1001–H2000</button>
@@ -8873,7 +8873,7 @@ html{scroll-behavior:smooth}
     <h2 class="g" id="sg-title">Greek Lexicon</h2>
     <span class="sec-badge sbg">G1 – G5,624</span>
     <div class="sec-line"></div>
-    <span style="font-size:.72rem;color:var(--muted)">5,624 words</span>
+    <span style="font-size:.72rem;color:var(--muted)" id="sg-words">5,624 words</span>
   </div>
   <div class="rpills"><button class="rpill gpill" onclick="jumpTo('G1')">G1–G1000</button>
 <button class="rpill gpill" onclick="jumpTo('G1001')">G1001–G2000</button>
@@ -14523,9 +14523,9 @@ let curTab = 'all';
 
 /* Index-lokāli teksti (hero, statistika, meklēšana). Pārējais UI nāk no app.js UI. */
 const IDXUI = {
-  en:{h:['The ','living words',' of Scripture'], p:'Every Hebrew and Greek word behind the Bible — with meaning, pronunciation and trilingual commentary. Explore all 14,298 entries.', s1:'Hebrew', s2:'Greek', s3:'Languages', entries:'entries', jump:'e.g. H430 / G26', go:'Go'},
-  lv:{h:['Rakstu ','dzīvie vārdi',''], p:'Katrs ebreju un grieķu vārds aiz Bībeles — ar nozīmi, izrunu un skaidrojumu trīs valodās. Izpēti visas 14 298 šķiras.', s1:'ebreju', s2:'grieķu', s3:'valodas', entries:'šķiras', jump:'piem. H430 / G26', go:'Iet'},
-  ru:{h:['Живые ','слова',' Писания'], p:'Каждое еврейское и греческое слово, стоящее за Библией — со значением, произношением и толкованием на трёх языках. Все 14 298 статей.', s1:'еврейские', s2:'греческие', s3:'языка', entries:'статей', jump:'напр. H430 / G26', go:'Идти'}
+  en:{h:['The ','living words',' of Scripture'], p:'Every Hebrew and Greek word behind the Bible — with meaning, pronunciation and trilingual commentary. Explore all 14,298 entries.', s1:'Hebrew', s2:'Greek', s3:'Languages', entries:'entries', words:'words', jump:'e.g. H430 / G26', go:'Go'},
+  lv:{h:['Rakstu ','dzīvie vārdi',''], p:'Katrs ebreju un grieķu vārds aiz Bībeles — ar nozīmi, izrunu un skaidrojumu trīs valodās. Izpēti visas 14 298 šķiras.', s1:'ebreju', s2:'grieķu', s3:'valodas', entries:'šķiras', words:'vārdi', jump:'piem. H430 / G26', go:'Iet'},
+  ru:{h:['Живые ','слова',' Писания'], p:'Каждое еврейское и греческое слово, стоящее за Библией — со значением, произношением и толкованием на трёх языках. Все 14 298 статей.', s1:'еврейские', s2:'греческие', s3:'языка', entries:'статей', words:'слова', jump:'напр. H430 / G26', go:'Идти'}
 };
 
 function onLangChange(l) {
@@ -14551,6 +14551,8 @@ function onLangChange(l) {
   document.getElementById('hero-s3').textContent = x.s3;
   document.getElementById('jump').placeholder    = x.jump;
   document.getElementById('jump-btn').textContent = x.go;
+  document.getElementById('sh-words').textContent = '8,674 ' + x.words;
+  document.getElementById('sg-words').textContent = '5,624 ' + x.words;
   updateCount();
 }
 
