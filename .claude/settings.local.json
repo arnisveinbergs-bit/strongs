@@ -31,7 +31,9 @@
       "Bash(awk '/function onLangChange/,/^}/' index.html)",
       "Bash(awk '/IDXUI *=/{f=1} f{print} /};/{if\\(f\\)exit}' index.html)",
       "Bash(awk '/function updateCount/,/^}/' index.html)",
-      "Bash(python3 -)"
+      "Bash(python3 -)",
+      "Bash(curl -s https://arnisveinbergs-bit.github.io/strongs/index.html?cb=__TRACKED_VAR__)",
+      "Bash(awk '/function applyFilter/,/^}/' index.html)"
     ]
   }
 }

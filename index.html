@@ -38,6 +38,9 @@ html{scroll-behavior:smooth}
 .tab.th{background:var(--rust);color:#fff;font-weight:600}
 .tab.tg{background:var(--navy);color:#fff;font-weight:600}
 .cnt{font-size:.74rem;color:var(--muted);margin-left:auto;white-space:nowrap}
+.ctrl-opts{max-width:1400px;margin:7px auto 0;display:flex;gap:16px;flex-wrap:wrap;font-size:.75rem;color:var(--soft)}
+.ctrl-opts label{display:flex;align-items:center;gap:5px;cursor:pointer;user-select:none}
+.ctrl-opts input{cursor:pointer;accent-color:var(--gold);width:14px;height:14px;margin:0}
 
 .main{max-width:1400px;margin:0 auto;padding:20px 24px 60px}
 .sec-hd{display:flex;align-items:center;gap:10px;margin:22px 0 8px}
@@ -170,6 +173,11 @@ html{scroll-behavior:smooth}
       <button class="btn ghost" onclick="doJump()" id="jump-btn">Go</button>
     </div>
     <span class="cnt" id="cnt">14,298 entries</span>
+  </div>
+  <div class="ctrl-opts">
+    <label><input type="checkbox" id="opt-ww" onchange="applyFilter()"><span id="opt-ww-l">Whole word</span></label>
+    <label><input type="checkbox" id="opt-na" onchange="applyFilter()"><span id="opt-na-l">Ignore accents</span></label>
+    <label><input type="checkbox" id="opt-cs" onchange="applyFilter()"><span id="opt-cs-l">Case sensitive</span></label>
   </div>
 </div>
 
@@ -14523,9 +14531,9 @@ let curTab = 'all';
 
 /* Index-lokāli teksti (hero, statistika, meklēšana). Pārējais UI nāk no app.js UI. */
 const IDXUI = {
-  en:{h:['The ','living words',' of Scripture'], p:'Every Hebrew and Greek word behind the Bible — with meaning, pronunciation and trilingual commentary. Explore all 14,298 entries.', s1:'Hebrew', s2:'Greek', s3:'Languages', entries:'entries', words:'words', jump:'e.g. H430 / G26', go:'Go'},
-  lv:{h:['Rakstu ','dzīvie vārdi',''], p:'Katrs ebreju un grieķu vārds aiz Bībeles — ar nozīmi, izrunu un skaidrojumu trīs valodās. Izpēti visas 14 298 šķiras.', s1:'ebreju', s2:'grieķu', s3:'valodas', entries:'šķiras', words:'vārdi', jump:'piem. H430 / G26', go:'Iet'},
-  ru:{h:['Живые ','слова',' Писания'], p:'Каждое еврейское и греческое слово, стоящее за Библией — со значением, произношением и толкованием на трёх языках. Все 14 298 статей.', s1:'еврейские', s2:'греческие', s3:'языка', entries:'статей', words:'слова', jump:'напр. H430 / G26', go:'Идти'}
+  en:{h:['The ','living words',' of Scripture'], p:'Every Hebrew and Greek word behind the Bible — with meaning, pronunciation and trilingual commentary. Explore all 14,298 entries.', s1:'Hebrew', s2:'Greek', s3:'Languages', entries:'entries', words:'words', jump:'e.g. H430 / G26', go:'Go', ww:'Whole word', na:'Ignore accents', cs:'Case sensitive'},
+  lv:{h:['Rakstu ','dzīvie vārdi',''], p:'Katrs ebreju un grieķu vārds aiz Bībeles — ar nozīmi, izrunu un skaidrojumu trīs valodās. Izpēti visas 14 298 šķiras.', s1:'ebreju', s2:'grieķu', s3:'valodas', entries:'šķiras', words:'vārdi', jump:'piem. H430 / G26', go:'Iet', ww:'Vesels vārds', na:'Ignorēt diakritiku', cs:'Reģistrjutīgs'},
+  ru:{h:['Живые ','слова',' Писания'], p:'Каждое еврейское и греческое слово, стоящее за Библией — со значением, произношением и толкованием на трёх языках. Все 14 298 статей.', s1:'еврейские', s2:'греческие', s3:'языка', entries:'статей', words:'слова', jump:'напр. H430 / G26', go:'Идти', ww:'Целое слово', na:'Игнорировать акценты', cs:'Учитывать регистр'}
 };
 
 function onLangChange(l) {
@@ -14553,6 +14561,9 @@ function onLangChange(l) {
   document.getElementById('jump-btn').textContent = x.go;
   document.getElementById('sh-words').textContent = '8,674 ' + x.words;
   document.getElementById('sg-words').textContent = '5,624 ' + x.words;
+  document.getElementById('opt-ww-l').textContent = x.ww;
+  document.getElementById('opt-na-l').textContent = x.na;
+  document.getElementById('opt-cs-l').textContent = x.cs;
   updateCount();
 }
 
@@ -14574,23 +14585,34 @@ function setTab(t) {
 let _filterTimer = null;
 function doFilter() { clearTimeout(_filterTimer); _filterTimer = setTimeout(applyFilter, 120); }
 
+function _stripAcc(s){ return s.normalize('NFD').replace(/[\u0300-\u036f]/g,''); }
 function applyFilter() {
-  const q = document.getElementById('q').value.trim().toLowerCase();
-  const nq = /^[hg]?\d+$/.test(q) ? q.replace(/[hg]/g,'') : '';
+  const raw = document.getElementById('q').value.trim();
+  const cs = !!(document.getElementById('opt-cs') && document.getElementById('opt-cs').checked); // reģistrjutīgs
+  const na = !!(document.getElementById('opt-na') && document.getElementById('opt-na').checked); // ignorēt diakritiku
+  const ww = !!(document.getElementById('opt-ww') && document.getElementById('opt-ww').checked); // vesels vārds
+  const norm = s => { if(!cs) s = s.toLowerCase(); if(na) s = _stripAcc(s); return s; };
+  const q = norm(raw);
+  const nqSrc = raw.toLowerCase();
+  const nq = /^[hg]?\d+$/.test(nqSrc) ? nqSrc.replace(/[hg]/g,'') : '';
+  let wwRe = null;
+  if (ww && q) {
+    const esc = q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+    try { wwRe = new RegExp('(?<![\\p{L}\\p{N}])'+esc+'(?![\\p{L}\\p{N}])','u'); }
+    catch(e) { wwRe = new RegExp('\\b'+esc+'\\b'); }
+  }
+  const hit = v => { const vn = norm(v); return wwRe ? wwRe.test(vn) : vn.includes(q); };
   let vis = 0;
   document.querySelectorAll('.ec').forEach(el => {
     const isH = el.classList.contains('heb');
     const isG = el.classList.contains('grk');
     const tabOk = curTab==='all' || (curTab==='heb'&&isH) || (curTab==='grk'&&isG);
-    let qOk = !q;
+    let qOk = !raw;
     if (!qOk) {
-      const id = (el.dataset.id||'').toLowerCase();
-      const tr = (el.dataset.tr||'').toLowerCase();
-      const g  = (el.dataset.g ||'').toLowerCase();   // nozīme EN
-      const glv= (el.dataset.glv||'').toLowerCase();  // nozīme LV
-      const gru= (el.dataset.gru||'').toLowerCase();  // nozīme RU
       const num = el.dataset.n || '';
-      qOk = id.includes(q) || tr.includes(q) || g.includes(q) || glv.includes(q) || gru.includes(q) || (nq && num.startsWith(nq));
+      const numOk = nq && (ww ? num===nq : num.startsWith(nq));
+      qOk = hit(el.dataset.id||'') || hit(el.dataset.tr||'') || hit(el.dataset.g||'') ||
+            hit(el.dataset.glv||'') || hit(el.dataset.gru||'') || numOk;
     }
     const show = tabOk && qOk;
     el.classList.toggle('hidden', !show);
