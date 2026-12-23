@@ -95,29 +95,40 @@ function toggleSec(hd){
   if (a) a.classList.toggle('open');
 }
 
-/* Glika Bībele (GL8R): šķirkļa lapā rāda, kā vārds tulkots, ar saitēm uz starpvārdu tekstu (../gl8r/) */
+/* Bībeles tulkojumos (GL8R, GL9, RST_R, RST_M): šķirkļa lapā rāda, kā vārds tulkots, ar saitēm uz starpvārdu tekstu (../gl8r/) */
 document.addEventListener('DOMContentLoaded', () => {
   const m = /\/(?:hebrew|greek)\/([HG])(\d+)\.html$/.exec(location.pathname), at = document.querySelector('.lex-box');
   if (!m || !at) return;
   const id = m[1] + m[2], T = {
-    lv: ['Glika Bībelē (GL8R)', 'Atvērt starpvārdu Bībelē', 'atsevišķi netulkots'],
-    en: ['In the Latvian Glück Bible (GL8R)', 'Open in the interlinear Bible', 'not translated separately'],
-    ru: ['В латышской Библии Глюка (GL8R)', 'Открыть в подстрочной Библии', 'отдельно не переведено']
+    lv: ['Bībeles tulkojumos', 'Atvērt starpvārdu Bībelē', 'atsevišķi netulkots'],
+    en: ['In Bible translations (Latvian, Russian)', 'Open in the interlinear Bible', 'not translated separately'],
+    ru: ['В переводах Библии', 'Открыть в подстрочной Библии', 'отдельно не переведено']
   };
-  fetch('../gl8r/dict/' + m[1] + Math.floor(m[2] / 200) + '.json').then(r => r.json()).then(all => {
-    const e = all.find(x => x[0] === id);
-    if (!e || !e[2]) return;
+  // pamatvārdnīcas rindā skaits ir 2. vietā aiz šķirkļa; pārējo tulkojumu failos kārtība ir tā pati
+  const V = [['GL8R', '', '', 'lv'], ['GL9', 'gl9/', '@gl9', 'lv'], ['RST_R', 'rst_r/', '@rst_r', 'ru'], ['RST_M', 'rst_m/', '@rst_m', 'ru']];
+  const f = 'dict/' + m[1] + Math.floor(m[2] / 200) + '.json';
+  Promise.all(V.map(v => fetch('../gl8r/' + v[1] + f).then(r => r.json()).then(a => a.find(x => x[0] === id)).catch(() => null))).then(R => {
+    const first = R.find(e => e && e[2]);
+    if (!first) return;
     const box = document.createElement('div');
     box.className = 'sec-block';
     const draw = () => {
-      const t = T[localStorage.getItem('sl') || 'en'] || T.en, h = document.createElement('div'), b = document.createElement('div'), a = document.createElement('a');
+      const t = T[localStorage.getItem('sl') || 'en'] || T.en, h = document.createElement('div'), b = document.createElement('div');
       h.className = 'sec-header'; h.style.cursor = 'default';
-      const s = document.createElement('span'); s.className = 'sec-header-title'; s.textContent = t[0] + ' · ' + e[2] + '×'; h.append(s);
+      const s = document.createElement('span'); s.className = 'sec-header-title'; s.textContent = t[0] + ' · ' + first[2] + '×'; h.append(s);
       b.className = 'sec-body open';
-      const p = document.createElement('p'); p.className = 'bdb-text';
-      p.textContent = e[4].slice(0, 20).map(r => r[0] + ' (' + r[1] + ')').concat(e[3] ? [t[2] + ' (' + e[3] + ')'] : []).join(', ');
-      a.href = '../gl8r/index.html#' + id.toLowerCase(); a.textContent = t[1];
-      b.append(p, a); box.replaceChildren(h, b);
+      R.forEach((e, i) => {
+        if (!e || !e[2]) return;
+        const p = document.createElement('p'), n = document.createElement('strong'), w = document.createElement('span'), a = document.createElement('a');
+        p.className = 'bdb-text';
+        n.textContent = V[i][0] + ': ';
+        w.lang = V[i][3];
+        w.textContent = e[4].slice(0, 12).map(r => r[0] + ' (' + r[1] + ')').join(', ');
+        a.href = '../gl8r/index.html#' + id.toLowerCase() + V[i][2]; a.textContent = t[1];
+        p.append(n, w, (e[3] ? (e[4].length ? ', ' : '') + t[2] + ' (' + e[3] + ')' : '') + '. ', a);
+        b.append(p);
+      });
+      box.replaceChildren(h, b);
     };
     draw(); at.after(box);
     document.addEventListener('click', ev => { if (ev.target.closest('.lbtn')) draw(); });
