@@ -94,3 +94,32 @@ function toggleSec(hd){
   b.classList.toggle('open');
   if (a) a.classList.toggle('open');
 }
+
+/* Glika Bībele (GL8R): šķirkļa lapā rāda, kā vārds tulkots, ar saitēm uz starpvārdu tekstu (../gl8r/) */
+document.addEventListener('DOMContentLoaded', () => {
+  const m = /\/(?:hebrew|greek)\/([HG])(\d+)\.html$/.exec(location.pathname), at = document.querySelector('.lex-box');
+  if (!m || !at) return;
+  const id = m[1] + m[2], T = {
+    lv: ['Glika Bībelē (GL8R)', 'Atvērt starpvārdu Bībelē', 'atsevišķi netulkots'],
+    en: ['In the Latvian Glück Bible (GL8R)', 'Open in the interlinear Bible', 'not translated separately'],
+    ru: ['В латышской Библии Глюка (GL8R)', 'Открыть в подстрочной Библии', 'отдельно не переведено']
+  };
+  fetch('../gl8r/dict/' + m[1] + Math.floor(m[2] / 200) + '.json').then(r => r.json()).then(all => {
+    const e = all.find(x => x[0] === id);
+    if (!e || !e[2]) return;
+    const box = document.createElement('div');
+    box.className = 'sec-block';
+    const draw = () => {
+      const t = T[localStorage.getItem('sl') || 'en'] || T.en, h = document.createElement('div'), b = document.createElement('div'), a = document.createElement('a');
+      h.className = 'sec-header'; h.style.cursor = 'default';
+      const s = document.createElement('span'); s.className = 'sec-header-title'; s.textContent = t[0] + ' · ' + e[2] + '×'; h.append(s);
+      b.className = 'sec-body open';
+      const p = document.createElement('p'); p.className = 'bdb-text';
+      p.textContent = e[4].slice(0, 20).map(r => r[0] + ' (' + r[1] + ')').concat(e[3] ? [t[2] + ' (' + e[3] + ')'] : []).join(', ');
+      a.href = '../gl8r/index.html#' + id.toLowerCase(); a.textContent = t[1];
+      b.append(p, a); box.replaceChildren(h, b);
+    };
+    draw(); at.after(box);
+    document.addEventListener('click', ev => { if (ev.target.closest('.lbtn')) draw(); });
+  }).catch(() => {});
+});
