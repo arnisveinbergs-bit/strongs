@@ -8,4 +8,4 @@ Katrs Masoras teksta (OSHB) un Textus Receptus (Stephanus 1550) vārds ar Strong
 
 - `gl8r/data/<grāmata>.json`: masīvs pa nodaļām; pants = `[numurs, tulkojuma vārdi, pamatteksta vārdi, MT/TR numurs, ja atšķiras]`, vārds = `vārds~Strongs~morfoloģija~tulkojuma vārdu kārtas numuri~a`, kur `a` = atsevišķi netulkots.
 - `gl8r/dict/<H|G><n>.json`: 200 Stronga numuri failā, ar GL8R atveidojumiem un pantiem.
-- `gl8r/gl9/`, `gl8r/rst_r/`, `gl8r/rst_m/`: tas pats pārējiem tulkojumiem; `dict` rindas 2. laukā šķirkļa vietā ir krievu nozīme (RST) vai 0. RST_R izmanto krievu pantu numerāciju.
+- `gl8r/gl9/`, `gl8r/rst_r/`, `gl8r/rst_m/`: tas pats pārējiem tulkojumiem; `dict` rindas 2. laukā šķirkļa vietā ir 0. RST skatā lapa un vārdnīca ir krieviski; krievu nozīmes ir `gl8r/dict/ru/`. RST_R izmanto krievu pantu numerāciju.
