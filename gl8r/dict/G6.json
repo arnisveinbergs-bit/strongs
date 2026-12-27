@@ -18,7 +18,7 @@
 ["G1216",["Δημήτριος","Dēmētrios","day-may'-tree-os","Proper Name","Demeteris",[]],3,0,[["Demeterim",2,[43019038,63001012]],["Demeteris",1,[43019024]]],[]],
 ["G1217",["δημιουργός","dēmiourgós","dēmiourgós","Noun / Adjective","meistars, cēlējs",[]],1,0,[["veidotājs",1,[57011010]]],[]],
 ["G1218",["δῆμος","dēmos","day'-mos","Noun Masculine","Dēmos — Tauta / ļaudis / sapulce",[]],4,0,[["ļaudis",1,[43012022]],["ļaužu",1,[43017005]],["ļaudīm",1,[43019030]],["ar ļaužu priekšā",1,[43019033]]],[]],
-["G1219",["δημόσιος","dēmósios","dēmósios","Noun / Adjective","publisks, atklāti",[]],4,1,[["redzot",1,[43016037]],["ļaužu",1,[43018028]],["draudzē",1,[43020020]]],[43005018]],
+["G1219",["δημόσιος","dēmósios","dēmósios","Noun / Adjective","publisks, atklāti",[]],4,0,[["pilsētas",1,[43005018]],["redzot",1,[43016037]],["ļaužu",1,[43018028]],["draudzē",1,[43020020]]],[]],
 ["G1220",["δηνάριον","dēnárion","dēnárion","Numeral","denārijs",[]],16,0,[["denārijiem",3,[40014005,42006007,42012005]],["sudraba grašus",2,[39018028,41010035]],["denāriju",2,[39020002,40012015]],["grasi",2,[39020009,39020010]],["sudraba grasi",2,[39022019,41020024]],["sudraba",2,[65006006]],["par grasi",1,[39020013]],["grašiem",1,[40006037]],["grašus",1,[41007041]]],[]],
 ["G1221",["δήποτε","dḗpote","dḗpote","Particle","jebkad, kāds vien",[]],1,0,[["Kurš",1,[42005004]]],[]],
 ["G1222",["δήπου","dḗpou","dḗpou","Particle","patiesi, protams",[]],1,0,[["taču",1,[57002016]]],[]],
