@@ -113,7 +113,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const box = document.createElement('div');
     box.className = 'sec-block';
     const draw = () => {
-      const t = T[localStorage.getItem('sl') || 'en'] || T.en, h = document.createElement('div'), b = document.createElement('div');
+      const t = T[getLang()] || T.lv, h = document.createElement('div'), b = document.createElement('div');
       h.className = 'sec-header'; h.style.cursor = 'default';
       const s = document.createElement('span'); s.className = 'sec-header-title'; s.textContent = t[0] + ' · ' + first[2] + '×'; h.append(s);
       b.className = 'sec-body open';
